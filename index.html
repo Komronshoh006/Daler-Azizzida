@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azizov Daler — Официальный сайт</title>
+  <meta name="description" content="Официальный сайт футболиста Azizov Daler — биография, статистика, галерея и контакты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── RESET & TOKENS ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --g: #00E76A;          /* electric green */
+      --g2: #00b352;
+      --g-glow: rgba(0,231,106,0.35);
+      --dark: #050A07;
+      --dark2: #0B1410;
+      --dark3: #111c16;
+      --white: #F4FFF7;
+      --muted: #6B8C78;
+      --muted2: #9dbdac;
+      --card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.07);
+      --radius: 16px;
+      --container: 1140px;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--g);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--g);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.5;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.55;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 800;
+      padding: 0;
+      transition: background 0.4s;
+    }
+
+    .site-header.scrolled .header-inner {
+      background: rgba(5,10,7,0.88);
+      backdrop-filter: blur(24px);
+      border-bottom-color: rgba(0,231,106,0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      transition: background 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .logo-badge {
+      width: 42px; height: 42px;
+      background: var(--g);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--dark);
+      font-weight: 900;
+      font-family: var(--font-display);
+      box-shadow: 0 0 20px var(--g-glow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      padding: 8px 16px;
+      border-radius: 99px;
+      text-decoration: none;
+      color: var(--muted2);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav a:hover, .nav a.active {
+      color: var(--white);
+      background: rgba(0,231,106,0.1);
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--g);
+      color: var(--dark);
+      box-shadow: 0 4px 24px var(--g-glow);
+    }
+    .btn-primary:hover { background: #1fffb0; box-shadow: 0 8px 32px rgba(0,231,106,0.5); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(0,231,106,0.4); background: rgba(0,231,106,0.06); }
+
+    /* Mobile nav */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+    }
+    .bar { width: 18px; height: 2px; background: var(--white); border-radius: 99px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Animated pitch lines background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,231,106,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 30% 50%, rgba(0,231,106,0.04) 0%, transparent 60%),
+        linear-gradient(180deg, #050A07 0%, #081410 50%, #050A07 100%);
+    }
+
+    .pitch-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(0,231,106,0.8) 80px, rgba(0,231,106,0.8) 81px),
+        repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(0,231,106,0.8) 80px, rgba(0,231,106,0.8) 81px);
+    }
+
+    .hero-glow {
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(0,231,106,0.15), transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--g);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(0) scale(0); }
+      10% { opacity: 0.8; transform: translateY(-10px) scale(1); }
+      90% { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(-300px) scale(0.5); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 0;
+      align-items: center;
+      min-height: calc(100svh - 80px);
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .hero-left {
+      padding-right: 40px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--g);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px; height: 1.5px;
+      background: var(--g);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(64px, 9vw, 110px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.35s forwards;
+    }
+
+    .hero-name .line-green { color: var(--g); display: block; }
+
+    .hero-slogan {
+      font-size: 18px;
+      color: var(--muted2);
+      font-weight: 300;
+      font-style: italic;
+      margin: 24px 0 40px;
+      border-left: 3px solid var(--g);
+      padding-left: 18px;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.65s forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.8s forwards;
+    }
+
+    .hero-meta li { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta .meta-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .hero-meta .meta-value { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--white); }
+
+    .hero-right {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      animation: fade-in 1s ease 0.4s forwards;
+    }
+
+    .player-photo-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .player-photo-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 50%; transform: translateX(-50%);
+      width: 80%;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(0,231,106,0.25), transparent 70%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    /* Number behind photo */
+    .hero-number {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 280px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0,231,106,0.08);
+      pointer-events: none;
+      user-select: none;
+      z-index: -1;
+    }
+
+    .player-photo {
+      width: 100%;
+      height: 620px;
+      background-size: cover;
+      background-position: center top;
+      border-radius: 24px 24px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--dark) 0%, transparent 40%);
+    }
+
+    /* Corner number badge */
+    .number-badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 64px; height: 64px;
+      background: var(--g);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--dark);
+      box-shadow: 0 0 30px var(--g-glow);
+      z-index: 2;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fade-in 1s ease 1.2s forwards;
+      z-index: 2;
+    }
+
+    .scroll-line {
+      width: 1.5px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--g), transparent);
+      animation: scroll-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scroll-pulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.6; }
+      50% { transform: scaleY(0.5); opacity: 1; }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 0; }
+    section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      line-height: 0.9;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--g);
+      margin-bottom: 16px;
+    }
+    .section-label::before { content: ''; width: 20px; height: 1.5px; background: var(--g); }
+
+    /* ── ABOUT ── */
+    .about { background: var(--dark2); position: relative; overflow: hidden; }
+
+    .about::before {
+      content: 'DALER';
+      position: absolute;
+      right: -40px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 260px;
+      font-weight: 900;
+      font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0,231,106,0.04);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted2);
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p strong { color: var(--white); font-weight: 600; }
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      color: var(--g);
+      margin: 32px 0 12px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .stat-box {
+      background: var(--dark2);
+      padding: 36px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .stat-box:hover { background: var(--dark3); }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--g), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .stat-box:hover::before { opacity: 1; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--g);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-num span { font-size: 36px; }
+
+    .stat-lbl {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    .achievements { position: relative; }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .ach-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: none;
+    }
+
+    .ach-card:hover {
+      border-color: rgba(0,231,106,0.3);
+      transform: translateY(-6px);
+    }
+
+    .ach-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,231,106,0.07), transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .ach-card:hover::after { opacity: 1; }
+
+    .ach-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .ach-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .ach-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ach-year {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--g);
+      letter-spacing: 0.05em;
+    }
+
+    .trophy-showcase {
+      margin-top: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .trophy-showcase img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .trophy-showcase:hover img { transform: scale(1.03); }
+
+    /* ── STATS TABLE ── */
+    .stats { background: var(--dark2); }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .stats-table thead tr {
+      background: rgba(0,231,106,0.06);
+      border-bottom: 1px solid rgba(0,231,106,0.15);
+    }
+
+    .stats-table th {
+      padding: 18px 24px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--g);
+    }
+
+    .stats-table td {
+      padding: 20px 24px;
+      color: var(--muted2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-table td:first-child {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .stats-table tbody tr:last-child td { border-bottom: none; }
+    .stats-table tbody tr { transition: background 0.2s; }
+    .stats-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    .goals-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-bg {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--g), #00b352);
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { position: relative; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+    }
+
+    .gal-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+    }
+
+    .gal-item:first-child { grid-row: span 2; }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gal-item:hover img { transform: scale(1.06); }
+
+    .gal-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+      pointer-events: none;
+    }
+
+    .gal-overlay {
+      position: absolute;
+      bottom: 16px; left: 16px;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    .gal-tag {
+      background: var(--g);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    /* ── NEWS ── */
+    .news { background: var(--dark2); }
+
+    .news-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .news-item {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 32px;
+      background: var(--dark2);
+      transition: background 0.2s;
+      cursor: none;
+    }
+
+    .news-item:hover { background: var(--dark3); }
+
+    .news-tag {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--g);
+      background: rgba(0,231,106,0.08);
+      border: 1px solid rgba(0,231,106,0.15);
+      padding: 4px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .news-text {
+      font-size: 15px;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .news-date {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact { position: relative; overflow: hidden; }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,231,106,0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left h2 { margin-bottom: 24px; }
+    .contact-left p { color: var(--muted2); line-height: 1.7; font-size: 16px; margin-bottom: 40px; }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .social-btn {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s, transform 0.2s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .social-btn.instagram:hover { border-color: #dd2a7b; background: rgba(221,42,123,0.1); }
+    .social-btn.telegram:hover { border-color: #229ED9; background: rgba(34,158,217,0.1); }
+    .social-btn.tiktok:hover { border-color: #fe2c55; background: rgba(254,44,85,0.1); }
+
+    .social-btn svg { width: 22px; height: 22px; fill: var(--white); }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--g);
+      box-shadow: 0 0 0 3px rgba(0,231,106,0.12);
+    }
+
+    select option { background: #0B1410; }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .error-msg {
+      font-size: 12px;
+      color: #ff6b6b;
+      min-height: 14px;
+    }
+
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .form-submit { margin-top: 24px; width: 100%; justify-content: center; font-size: 16px; padding: 16px; }
+
+    .form-status {
+      margin-top: 16px;
+      font-size: 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      background: var(--dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-copy { color: var(--muted); font-size: 13px; }
+    .footer-back { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+    .footer-back:hover { color: var(--g); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+      .hero-right { display: none; }
+      .hero-left { padding-right: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .ach-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { display: none; position: fixed; left: 12px; right: 12px; top: 80px; flex-direction: column; gap: 4px; background: rgba(5,10,7,0.95); border: 1px solid var(--border); border-radius: 20px; padding: 16px; backdrop-filter: blur(20px); z-index: 900; }
+      .nav.open { display: flex; }
+      .nav-toggle { display: flex; }
+      .header-cta .btn { display: none; }
+      .ach-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item:first-child { grid-row: span 1; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .hero-name { font-size: 70px; }
+      .hero-meta { flex-wrap: wrap; gap: 20px; }
+      section { padding: 72px 0; }
+      section h2 { font-size: 48px; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85svh;
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+      transform: scale(0.95);
+      transition: transform 0.3s;
+    }
+
+    .lightbox.open img { transform: scale(1); }
+
+    .lb-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      width: 48px; height: 48px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 50%;
+      cursor: none;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 20px;
+      transition: background 0.2s;
+    }
+
+    .lb-close:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--g), #00ffb3);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s;
+      box-shadow: 0 0 10px var(--g-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <img src="" id="lbImg" alt="Фото в полном размере" />
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="logo" href="#hero">
+        <div class="logo-badge">AD</div>
+        Azizov Daler
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about">О футболисте</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#stats">Статистика</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#news">Новости</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary btn-sm" href="#contact">Связаться</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="pitch-lines"></div>
+    <div class="hero-glow"></div>
+    <div id="particles"></div>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">FC Chorbog · Центральный полузащитник</div>
+        <h1 class="hero-name">
+          Azizov
+          <span class="line-green">Daler</span>
+        </h1>
+        <p class="hero-slogan">«Играй с сердцем, побеждай с силой»</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about">Узнать больше</a>
+          <a class="btn btn-ghost" href="#contact">Связаться</a>
+        </div>
+        <ul class="hero-meta">
+          <li>
+            <span class="meta-label">Клуб</span>
+            <span class="meta-value">FC Chorbog</span>
+          </li>
+          <li>
+            <span class="meta-label">Позиция</span>
+            <span class="meta-value">ЦП</span>
+          </li>
+          <li>
+            <span class="meta-label">Возраст</span>
+            <span class="meta-value">19</span>
+          </li>
+          <li>
+            <span class="meta-label">Голов</span>
+            <span class="meta-value">68</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-number">8</div>
+        <div class="player-photo-wrap">
+          <div class="player-photo" role="img" aria-label="Фото Azizov Daler"
+            style="background-image:url(/img/photo_2026-02-04_13-55-49.jpg)">
+          </div>
+          <div class="number-badge">8</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Скролл</span>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="section-label">О футболисте</div>
+          <h2>Молодой. Быстрый. Бесстрашный.</h2>
+          <p><strong>Azizov Daler</strong> — молодой и перспективный футболист, известный своей скоростью, техничностью и решимостью на поле. Родился в 2006 году, выступает за <strong>FC Chorbog</strong> на позиции центрального полузащитника.</p>
+          <h3>Личная история</h3>
+          <p>С детства мечтал о большом футболе: тренировки по 2 раза в день, жертвование ради карьеры и постоянная работа над собой. Любит вдохновлять молодых игроков и участвует в благотворительных матчах.</p>
+        </div>
+        <div class="stat-grid reveal">
+          <div class="stat-box">
+            <div class="stat-num"><span data-target="120">0</span></div>
+            <div class="stat-lbl">Матчей</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span data-target="68">0</span></div>
+            <div class="stat-lbl">Голов</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span data-target="92">0</span></div>
+            <div class="stat-lbl">Ассистов</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num"><span data-target="3">0</span></div>
+            <div class="stat-lbl">Трофея</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACHIEVEMENTS ── -->
+  <section id="achievements" class="achievements">
+    <div class="container">
+      <div class="section-label reveal">Достижения</div>
+      <h2 class="reveal">Боевой путь</h2>
+      <div class="ach-grid">
+        <div class="ach-card reveal" style="transition-delay:0.05s">
+          <span class="ach-icon">🏆</span>
+          <div class="ach-year">2024</div>
+          <div class="ach-title">Лучший бомбардир</div>
+          <div class="ach-sub">23 гола за сезон — лучший результат в лиге</div>
+        </div>
+        <div class="ach-card reveal" style="transition-delay:0.1s">
+          <span class="ach-icon">⭐</span>
+          <div class="ach-year">×3</div>
+          <div class="ach-title">Игрок месяца</div>
+          <div class="ach-sub">Трижды признан лучшим игроком месяца в сезоне</div>
+        </div>
+        <div class="ach-card reveal" style="transition-delay:0.15s">
+          <span class="ach-icon">🌍</span>
+          <div class="ach-year">12</div>
+          <div class="ach-title">Нац. сборная</div>
+          <div class="ach-sub">12 официальных матчей за национальную команду</div>
+        </div>
+      </div>
+      <div class="trophy-showcase reveal" style="transition-delay:0.2s">
+        <img src="/img/ChatGPT Image 4 февр. 2026 г., 13_49_07.png" alt="Трофеи Azizov Daler" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <section id="stats" class="stats">
+    <div class="container">
+      <div class="section-label reveal">Статистика</div>
+      <h2 class="reveal">Цифры говорят<br>сами за себя</h2>
+      <div class="table-wrap reveal">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Сезон</th>
+              <th>Клуб</th>
+              <th>Матчи</th>
+              <th>Голы</th>
+              <th>Ассисты</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2024/25</td>
+              <td>FC Chorbog</td>
+              <td>34</td>
+              <td>
+                <div class="goals-bar">
+                  <span>23</span>
+                  <div class="bar-bg"><div class="bar-fill" style="width:0%" data-width="100%"></div></div>
+                </div>
+              </td>
+              <td>24</td>
+            </tr>
+            <tr>
+              <td>2023/24</td>
+              <td>FC Chorbog</td>
+              <td>32</td>
+              <td>
+                <div class="goals-bar">
+                  <span>18</span>
+                  <div class="bar-bg"><div class="bar-fill" style="width:0%" data-width="78%"></div></div>
+                </div>
+              </td>
+              <td>42</td>
+            </tr>
+            <tr>
+              <td>2022/23</td>
+              <td>FC Chorbog</td>
+              <td>28</td>
+              <td>
+                <div class="goals-bar">
+                  <span>15</span>
+                  <div class="bar-bg"><div class="bar-fill" style="width:0%" data-width="65%"></div></div>
+                </div>
+              </td>
+              <td>26</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-label reveal">Галерея</div>
+      <h2 class="reveal">В объективе</h2>
+      <div class="gallery-grid reveal">
+        <div class="gal-item" data-src="/img/photo_2026-02-04_13-35-18.jpg">
+          <img src="/img/photo_2026-02-04_13-35-18.jpg" alt="Матч 1" loading="lazy">
+          <div class="gal-overlay"><span class="gal-tag">Матч</span></div>
+        </div>
+        <div class="gal-item" data-src="/img/photo_2026-02-04_13-35-24.jpg">
+          <img src="/img/photo_2026-02-04_13-35-24.jpg" alt="Матч 2" loading="lazy">
+          <div class="gal-overlay"><span class="gal-tag">Тренировка</span></div>
+        </div>
+        <div class="gal-item" data-src="/img/photo_2026-02-04_13-35-26.jpg">
+          <img src="/img/photo_2026-02-04_13-35-26.jpg" alt="Матч 3" loading="lazy">
+          <div class="gal-overlay"><span class="gal-tag">Фото</span></div>
+        </div>
+        <div class="gal-item" data-src="/img/photo_2026-02-04_13-35-29.jpg">
+          <img src="/img/photo_2026-02-04_13-35-29.jpg" alt="Матч 4" loading="lazy">
+          <div class="gal-overlay"><span class="gal-tag">Момент</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWS ── -->
+  <section id="news" class="news">
+    <div class="container">
+      <div class="section-label reveal">Новости</div>
+      <h2 class="reveal">События</h2>
+      <ul class="news-list reveal">
+        <li class="news-item">
+          <span class="news-tag">Анонс</span>
+          <span class="news-text">Azizov Daler в матче против FC Соперник</span>
+          <span class="news-date">12 фев 2026</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">Интервью</span>
+          <span class="news-text">«Мои цели на сезон» — эксклюзивное интервью</span>
+          <span class="news-date">28 янв 2026</span>
+        </li>
+        <li class="news-item">
+          <span class="news-tag">Благотворительность</span>
+          <span class="news-text">Открытый турнир для детей при поддержке Daler</span>
+          <span class="news-date">15 фев 2026</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <div class="section-label">Контакты</div>
+          <h2>Напишите нам</h2>
+          <p>Открыт для сотрудничества с прессой, агентами и спонсорами. Отвечаем в течение 24 часов.</p>
+          <div class="socials">
+            <a class="social-btn instagram" href="https://www.instagram.com/___azlzzoda?igsh=MXRqeXRncDNuZGM3aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zm6.3-.6a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+            </a>
+            <a class="social-btn telegram" href="https://t.me/azizoww13" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L2.7 10.3c-1.2.5-1.2 1.3-.2 1.6l5 1.6L18.8 6.4c.5-.3 1-.1.6.3l-9.2 8.5-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.9L23.9 3c.3-1.3-.5-1.8-1.9-1z"/></svg>
+            </a>
+            <a class="social-btn tiktok" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M15 2h2a5.6 5.6 0 0 0 3 3v2.4a7.6 7.6 0 0 1-3-.6V15a5 5 0 1 1-5-5h1.5v2.5A2.5 2.5 0 1 0 15 15V2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal" style="transition-delay:0.1s">
+          <div class="form-title">Написать сообщение</div>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" type="text" name="name" autocomplete="name" placeholder="Ваше имя" required minlength="2" />
+                <small class="error-msg" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" autocomplete="email" placeholder="email@example.com" required />
+                <small class="error-msg" data-error-for="email"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field full">
+                <label for="type">Тип запроса</label>
+                <select id="type" name="type" required>
+                  <option value="">Выберите...</option>
+                  <option value="fan">Фан</option>
+                  <option value="press">Пресса</option>
+                  <option value="agent">Агент / Спонсор</option>
+                </select>
+                <small class="error-msg" data-error-for="type"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field full">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" placeholder="Ваше сообщение..." required minlength="10"></textarea>
+                <small class="error-msg" data-error-for="message"></small>
+              </div>
+            </div>
+
+            <!-- Honeypot -->
+            <div class="hp" aria-hidden="true">
+              <input type="text" name="company" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="btn btn-primary form-submit" type="submit" id="submitBtn">Отправить</button>
+            <p class="form-status" id="formStatus" aria-live="polite" style="display:none"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 Azizov Daler · Все права защищены</div>
+      <a class="footer-back" href="#hero">↑ Наверх</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── CURSOR ── */
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let cx = 0, cy = 0;
+    let rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      cx = e.clientX; cy = e.clientY;
+      cursor.style.left = cx + 'px';
+      cursor.style.top  = cy + 'px';
+    });
+
+    (function animRing() {
+      rx += (cx - rx) * 0.12;
+      ry += (cy - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, .ach-card, .gal-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+        ring.style.opacity = '0';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.opacity = '0.5';
+      });
+    });
+
+    /* ── PROGRESS BAR ── */
+    const pbar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      pbar.style.width = pct + '%';
+    });
+
+    /* ── HEADER SCROLL ── */
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── MOBILE NAV ── */
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    navToggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => nav.classList.remove('open'));
+    });
+
+    /* ── SMOOTH SCROLL & ACTIVE NAV ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = nav.querySelectorAll('a');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = nav.querySelector(`a[href="#${en.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => io.observe(s));
+
+    /* ── SCROLL REVEAL ── */
+    const revIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          revIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
+
+    /* ── COUNTER ANIMATION ── */
+    const counterIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.querySelectorAll('[data-target]').forEach(el => {
+            const target = +el.dataset.target;
+            const dur = 1400;
+            const step = 16;
+            const inc = target / (dur / step);
+            let cur = 0;
+            const t = setInterval(() => {
+              cur = Math.min(cur + inc, target);
+              el.textContent = Math.floor(cur);
+              if (cur >= target) clearInterval(t);
+            }, step);
+          });
+          counterIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stat-grid').forEach(el => counterIO.observe(el));
+
+    /* ── BAR ANIMATION ── */
+    const barIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.querySelectorAll('.bar-fill').forEach(b => {
+            b.style.width = b.dataset.width;
+          });
+          barIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stats-table').forEach(el => barIO.observe(el));
+
+    /* ── CARD MAGNETIC HOVER ── */
+    document.querySelectorAll('.ach-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+        const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+
+    /* ── GALLERY LIGHTBOX ── */
+    const lightbox = document.getElementById('lightbox');
+    const lbImg    = document.getElementById('lbImg');
+    const lbClose  = document.getElementById('lbClose');
+
+    document.querySelectorAll('.gal-item').forEach(item => {
+      item.addEventListener('click', () => {
+        lbImg.src = item.dataset.src;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lbClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+    /* ── PARTICLES ── */
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.cssText = `
+          left: ${Math.random() * 100}%;
+          bottom: ${Math.random() * 20}%;
+          animation-delay: ${Math.random() * 6}s;
+          animation-duration: ${4 + Math.random() * 5}s;
+          width: ${1.5 + Math.random() * 3}px;
+          height: ${1.5 + Math.random() * 3}px;
+        `;
+        container.appendChild(p);
+      }
+    })();
+
+    /* ── FORM ── */
+    const form      = document.getElementById('contactForm');
+    const statusEl  = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setStatus(text, ok) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = text;
+      statusEl.style.color = ok ? '#00E76A' : '#ff6b6b';
+    }
+
+    function getErr(name) { return document.querySelector(`[data-error-for="${name}"]`); }
+    function setErr(name, msg) { const el = getErr(name); if (el) el.textContent = msg; }
+    function clearErrs() { ['name','email','type','message'].forEach(f => setErr(f, '')); }
+
+    function validate(fd) {
+      const errors = {};
+      const name    = (fd.get('name')    || '').trim();
+      const email   = (fd.get('email')   || '').trim();
+      const type    = (fd.get('type')    || '').trim();
+      const message = (fd.get('message') || '').trim();
+      const hp      = (fd.get('company') || '').trim();
+      if (hp) return { spam: true, errors: {} };
+      if (name.length < 2)   errors.name    = 'Введите имя (минимум 2 символа).';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Введите корректный email.';
+      if (!type)              errors.type    = 'Выберите тип запроса.';
+      if (message.length < 10) errors.message = 'Сообщение минимум 10 символов.';
+      return { spam: false, errors };
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      clearErrs();
+      statusEl.style.display = 'none';
+
+      const fd = new FormData(form);
+      const { spam, errors } = validate(fd);
+      if (spam) return;
+
+      const hasErrors = Object.keys(errors).length > 0;
+      if (hasErrors) {
+        Object.entries(errors).forEach(([k, v]) => setErr(k, v));
+        setStatus('Проверьте поля формы.', false);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляю...';
+
+      try {
+        await new Promise(r => setTimeout(r, 900));
+        form.reset();
+        setStatus('✓ Спасибо! Мы свяжемся с вами в течение 24 часов.', true);
+      } catch {
+        setStatus('Не удалось отправить. Попробуйте позже.', false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Отправить';
+      }
+    });
+  </script>
+</body>
+</html>
